@@ -1,13 +1,20 @@
 package com.example.appcontactos
 
 import androidx.compose.runtime.remember
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyShortcut
+import androidx.compose.ui.input.key.*
 import androidx.compose.ui.window.*
 
 fun main() = application {
     val navegador = remember { Navegador() }
-    Window(onCloseRequest = ::exitApplication, title = "AppContactos") {
+    Window(
+        onCloseRequest = ::exitApplication,
+        title = "AppContactos",
+        onPreviewKeyEvent = { evento ->
+            evento.key == Key.Escape && evento.type == KeyEventType.KeyDown &&
+                !evento.isCtrlPressed && !evento.isAltPressed && !evento.isShiftPressed &&
+                !evento.isMetaPressed && navegador.vuelve()
+        },
+    ) {
         MenuBar {
             Menu("Archivo", mnemonic = 'A') {
                 Item("Nuevo contacto", shortcut = KeyShortcut(Key.N, ctrl = true),
